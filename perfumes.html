@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de perfumes</title>
+<style>
+:root{color-scheme:light;--bg:#f7f4ef;--card:#fff;--tx:#1d1a16;--mu:#6d655a;--ac:#8a5a12;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c0b0a;--card:#1e1b17;--tx:#f4efe7;--mu:#aaa092;--ac:#e0ac55;--on:#17130d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px}
+h1{font:32px Georgia,serif;margin:0 0 16px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
+.item b{display:block}.item span{color:var(--mu)}
+button,a.btn{font:inherit;border:0;border-radius:99px;background:var(--ac);color:var(--on);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.q{display:flex;align-items:center;gap:10px}
+.ph{object-fit:contain;padding:4px;flex:none;width:76px;height:96px;background:#fff;border:1px solid #ddd;border-radius:10px}
+.item>.ph+div{flex:1}
+#cart{margin-top:24px;border-top:2px solid var(--ac);padding-top:12px}
+</style></head><body><main>
+<h1>Perfumes</h1>
+<p>WhatsApp: <a href="https://wa.me/5493585703745" target="_blank" rel="noopener" style="color:var(--ac)">+54 9 358 570-3745</a></p>
+<div id="list"></div>
+<section id="cart"><h2>Tu pedido</h2><p id="total"></p><a id="send" class="btn" target="_blank" rel="noopener">Pedir por WhatsApp</a></section>
+</main>
+<script>
+const TEL="5493585703745";
+const P=[["Liquid Brun",41000],["Mandarin Sky",30000],["Odyssey Aqua",28000],["Hawas Ice",28000],["Hawas Kobra",28000]];
+const IMG=["brun.jpg","mandarin.jpg","aqua.jpg","ice.jpg","kobra.jpg"];
+const q=P.map(()=>0),$=id=>document.getElementById(id),f=n=>"$"+n.toLocaleString("es-AR");
+function draw(){
+$("list").innerHTML=P.map(([n,p],i)=>`<div class="item"><img class="ph" src="${IMG[i]}" alt="${n}"><div><b>${n}</b><span>${f(p)}</span></div><div class="q">${q[i]?`<button data-i="${i}" data-d="-1" aria-label="Quitar ${n}">−</button>${q[i]}<button data-i="${i}" data-d="1" aria-label="Sumar ${n}">+</button>`:`<button data-i="${i}" data-d="1">Agregar</button>`}</div></div>`).join("");
+const L=P.flatMap(([n,p],i)=>q[i]?[`${q[i]} x ${n} (${f(p*q[i])})`]:[]),t=P.reduce((s,[,p],i)=>s+p*q[i],0);
+$("total").textContent=t?"Total: "+f(t):"Todavía no agregaste nada.";
+$("send").hidden=!t;
+$("send").href=`https://wa.me/${TEL}?text=`+encodeURIComponent("Hola, quiero pedir:\n"+L.join("\n")+"\nTotal: "+f(t));
+}
+$("list").onclick=e=>{const d=e.target.dataset;if(d.i){q[d.i]+=+d.d;draw()}};
+draw();
+</script></body></html>
