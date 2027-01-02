@@ -25,7 +25,7 @@ button,a.btn{font:inherit;border:0;border-radius:99px;background:var(--ac);color
 <script>
 const TEL="5493585703745";
 const P=[["Liquid Brun",41000],["Mandarin Sky",30000],["Odyssey Aqua",28000],["Hawas Ice",28000],["Hawas Kobra",28000]];
-const IMG=["descarga (1).jpeg","descarga.jpeg","descarga (3).jpeg","descarga (4).jpeg","descarga (5).jpeg"];
+const IMG=["descarga (1).jpeg","descarga.jpeg","descarga (2).jpeg","descarga (4).jpeg","descarga (5).jpeg"];
 const q=P.map(()=>0),$=id=>document.getElementById(id),f=n=>"$"+n.toLocaleString("es-AR");
 function draw(){
 $("list").innerHTML=P.map(([n,p],i)=>`<div class="item"><img class="ph" src="${IMG[i]}" alt="${n}"><div><b>${n}</b><span>${f(p)}</span></div><div class="q">${q[i]?`<button data-i="${i}" data-d="-1" aria-label="Quitar ${n}">−</button>${q[i]}<button data-i="${i}" data-d="1" aria-label="Sumar ${n}">+</button>`:`<button data-i="${i}" data-d="1">Agregar</button>`}</div></div>`).join("");
